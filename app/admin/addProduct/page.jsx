@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -72,7 +73,7 @@ export default function AddProduct() {
       const result = await response.json();
 
       if (result.success) {
-        alert("Blog added successfully!");
+        toast.success("Blog added successfully!");
 
         setData({
           title: "",

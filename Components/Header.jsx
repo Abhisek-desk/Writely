@@ -1,8 +1,34 @@
+"use client";
+
 import { assets } from "@/Assets/assets";
+import axios from "axios";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 export const Header = () => {
+  const [email, setEmail] = useState("");
+
+  const onSubmitHandler = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await axios.post("/api/email", { email });
+
+      if (response.data.success) {
+        toast.success(response.data.msg);
+        setEmail("");
+      } else {
+        toast.error(response.data.msg || "Error subscribing");
+      }
+    } catch (error) {
+      toast.error(
+        error.response?.data?.msg || "Failed to subscribe. Please try again."
+      );
+      console.error("Subscription error:", error);
+    }
+  };
+
   return (
     <div className="py-5 px-5 md:px-12 lg:px-28">
       {/* Navbar */}
@@ -27,18 +53,23 @@ export const Header = () => {
         <p className="mt-5 max-w-[740px] mx-auto text-xs sm:text-base leading-relaxed text-gray-600">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit unde
         </p>
+
         <form
-          action=""
+          onSubmit={onSubmitHandler}
           className="flex justify-between max-w-[500px] mx-auto mt-8 border border-black shadow-[-7px_7px_0px_#000000]"
         >
           <input
+            onChange={(e) => setEmail(e.target.value)}
+            value={email}
             type="email"
+            required
             placeholder="Enter your email"
-            className="pl-4 outline-none"
+            className="pl-4 outline-none flex-1 min-w-0"
           />
+
           <button
             type="submit"
-            className="border-l border-black bg-black text-white py-2 px-4 hover:bg-white hover:text-black transition-all duration-200 active:bg-grey-600 active:text-white"
+            className="border-l border-black bg-black text-white py-2 px-4 hover:bg-white hover:text-black transition-all duration-200 active:bg-gray-600 active:text-white"
           >
             Subscribe
           </button>
