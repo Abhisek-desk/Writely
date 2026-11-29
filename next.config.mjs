@@ -4,6 +4,7 @@ const nextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
@@ -16,5 +17,6 @@ const nextConfig = {
     },
   },
 };
+
 
 export default nextConfig;
