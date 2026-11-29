@@ -26,9 +26,6 @@ export const Header = () => {
 
         <p className="mt-5 max-w-[740px] mx-auto text-xs sm:text-base leading-relaxed text-gray-600">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit unde
-          saepe illo eum cupiditate quos quam, provident commodi distinctio
-          consequuntur, quo, aliquam quia suscipit et neque voluptates
-          voluptatibus debitis culpa.
         </p>
         <form
           action=""
