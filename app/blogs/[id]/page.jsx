@@ -2,47 +2,75 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { assets, blog_data } from "@/Assets/assets";
+import { assets } from "@/Assets/assets";
 import Image from "next/image";
 import { Footer } from "@/Components/Footer";
 import Link from "next/link";
+import axios from "axios";
 
 function BlogDetails() {
   const { id } = useParams();
 
   const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchBlogData = () => {
-      for (let i = 0; i < blog_data.length; i++) {
-        if (blog_data[i].id === Number(id)) {
-          setData(blog_data[i]);
-          console.log(blog_data[i]);
-          return;
-        }
+    const fetchBlogData = async () => {
+      try {
+        setLoading(true);
+
+        const response = await axios.get("/api/blog", {
+          params: {
+            id: id,
+          },
+        });
+
+        setData(response.data);
+      } catch (error) {
+        console.error("Error fetching blog:", error);
+        setData(null);
+      } finally {
+        setLoading(false);
       }
-      setData(null);
     };
 
-    fetchBlogData();
+    if (id) {
+      fetchBlogData();
+    }
   }, [id]);
 
-  if (!data) {
+  if (loading) {
     return <div className="text-center mt-20">Loading blog...</div>;
   }
+
+  if (!data) {
+    return <div className="text-center mt-20">Blog not found.</div>;
+  }
+
+  const authorImage =
+    typeof data.authorImg === "string" &&
+    (data.authorImg.startsWith("/") ||
+      data.authorImg.startsWith("http"))
+      ? data.authorImg
+      : assets.profile_icon;
+
+  const blogImage =
+    typeof data.image === "string" && data.image.trim() !== ""
+      ? data.image
+      : assets.blog_icon;
 
   return (
     <>
       <div className="bg-gray-200 px-5 py-5 md:px-12 lg:px-28 min-h-screen">
         {/* Navbar */}
         <div className="flex justify-between items-center">
-            <Link href={`/`}>
-          <Image
-            src={assets.logo}
-            width={180}
-            alt="Logo"
-            className="w-[130px] sm:w-auto"
-          />
+          <Link href="/">
+            <Image
+              src={assets.logo}
+              width={180}
+              alt="Logo"
+              className="w-[130px] sm:w-auto"
+            />
           </Link>
 
           <button className="flex items-center gap-2 font-medium py-1 px-3 sm:py-3 sm:px-6 border border-black shadow-[-7px_7px_0px_#000000] hover:shadow-none transition-all">
@@ -64,7 +92,7 @@ function BlogDetails() {
           {/* Author Details */}
           <div className="flex justify-center items-center gap-3 my-6">
             <Image
-              src={data.author_img}
+              src={authorImage}
               width={60}
               height={60}
               alt="Author"
@@ -81,10 +109,10 @@ function BlogDetails() {
         {/* Blog Main Image */}
         <div className="max-w-[900px] mx-auto">
           <Image
-            src={data.image}
+            src={blogImage}
             width={900}
             height={500}
-            alt={data.title}
+            alt={data.title || "Blog image"}
             className="w-full h-auto border border-black"
           />
         </div>
