@@ -5,47 +5,52 @@ import BlogModel from "@/lib/models/BlogModel";
 
 // API endpoint to get all blogs
 export async function GET(request) {
-    try {
-        await connectDB();
+  try {
+    await connectDB();
 
-        const blogId = request.nextUrl.searchParams.get("id");
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
 
-        if (blogId) {
-            let blog;
+    if (id) {
+      let blog = null;
 
-            if (/^[0-9a-fA-F]{24}$/.test(blogId)) {
-                blog = await BlogModel.findById(blogId);
-            } else if (!isNaN(Number(blogId))) {
-                blog = await BlogModel.findOne({
-                    demoId: Number(blogId)
-                });
-            }
+      // Find by MongoDB ObjectId
+      if (/^[0-9a-fA-F]{24}$/.test(id)) {
+        blog = await BlogModel.findById(id);
+      }
 
-            if (!blog) {
-                return NextResponse.json(
-                    { success: false, msg: "Blog not found" },
-                    { status: 404 }
-                );
-            }
+      // Find by demo ID if not found
+      if (!blog && !isNaN(Number(id))) {
+        blog = await BlogModel.findOne({ demoId: Number(id) });
+      }
 
-            return NextResponse.json(blog);
-        }
-
-        const blogs = await BlogModel.find({});
-
-        return NextResponse.json({
-            success: true,
-            blogs
-        });
-
-    } catch (error) {
-        console.error("GET Blog Error:", error);
-
+      if (!blog) {
         return NextResponse.json(
-            { success: false, msg: "Failed to fetch blogs" },
-            { status: 500 }
+          { success: false, msg: "Blog not found" },
+          { status: 404 }
         );
+      }
+
+      return NextResponse.json({
+        success: true,
+        blog: blog.toObject(),
+      });
     }
+
+    const blogs = await BlogModel.find({}).sort({ date: -1 });
+
+    return NextResponse.json({
+      success: true,
+      blogs,
+    });
+  } catch (error) {
+    console.error("Fetch Blog Error:", error);
+
+    return NextResponse.json(
+      { success: false, msg: "Failed to fetch blog" },
+      { status: 500 }
+    );
+  }
 }
 
 // API Endpoint For Uploading Blogs

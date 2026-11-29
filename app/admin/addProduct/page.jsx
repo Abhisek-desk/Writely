@@ -1,8 +1,9 @@
-import { toast } from "react-toastify";
 "use client";
 
+import { toast } from "react-toastify";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import axios from "axios";
 import { assets } from "@/Assets/assets";
 
 export default function AddProduct() {
@@ -17,6 +18,8 @@ export default function AddProduct() {
     loading: false,
   });
 
+  const [generating, setGenerating] = useState(false);
+
   // Clean up preview URL
   useEffect(() => {
     return () => {
@@ -26,6 +29,7 @@ export default function AddProduct() {
     };
   }, [data.preview]);
 
+  // Handle input changes
   const handleChange = (e) => {
     const { name, value, files } = e.target;
 
@@ -45,11 +49,47 @@ export default function AddProduct() {
     }
   };
 
+  // Generate description using Groq AI
+  const generateDescription = async () => {
+    try {
+      if (!data.title.trim()) {
+        toast.error("Please enter a blog title first");
+        return;
+      }
+
+      setGenerating(true);
+
+      const response = await axios.post("/api/generate-description", {
+        title: data.title,
+        category: data.category,
+      });
+
+      if (response.data.success) {
+        setData((prev) => ({
+          ...prev,
+          description: response.data.description,
+        }));
+
+        toast.success("Description generated successfully!");
+      } else {
+        toast.error(response.data.msg || "Failed to generate description");
+      }
+    } catch (error) {
+      console.error("Groq Description Error:", error);
+      toast.error(
+        error.response?.data?.msg || "Failed to generate description",
+      );
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  // Submit blog
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!data.image) {
-      alert("Please upload a thumbnail image");
+      toast.error("Please upload a thumbnail image");
       return;
     }
 
@@ -88,12 +128,12 @@ export default function AddProduct() {
 
         e.target.reset();
       } else {
-        alert(result.msg || "Something went wrong");
+        toast.error(result.msg || "Something went wrong");
         setData((prev) => ({ ...prev, loading: false }));
       }
     } catch (error) {
-      console.error(error);
-      alert("Failed to add blog");
+      console.error("Add Blog Error:", error);
+      toast.error("Failed to add blog");
       setData((prev) => ({ ...prev, loading: false }));
     }
   };
@@ -149,19 +189,31 @@ export default function AddProduct() {
           />
         </div>
 
-        {/* Blog Description */}
-        <div>
-          <label className="block font-medium mb-2">Blog Description</label>
+        <div className="w-full">
+          <label className="block mb-2 text-sm font-medium">
+            Blog Description
+          </label>
 
-          <textarea
-            name="description"
-            placeholder="Write your blog description"
-            value={data.description}
-            onChange={handleChange}
-            required
-            rows={7}
-            className="w-full border border-gray-300 p-3 outline-none focus:border-black resize-none"
-          />
+          <div className="relative">
+            <textarea
+              name="description"
+              value={data.description}
+              onChange={handleChange}
+              placeholder="Write your blog description here..."
+              rows={10}
+              required
+              className="w-full border border-gray-300 rounded-md p-4 pb-16 outline-none resize-y"
+            />
+
+            <button
+              type="button"
+              onClick={generateDescription}
+              disabled={generating}
+              className="absolute bottom-4 right-4 bg-black text-white px-4 py-2 rounded-md text-sm hover:bg-gray-800 disabled:opacity-50"
+            >
+              {generating ? "Generating..." : "✨ Generate with AI"}
+            </button>
+          </div>
         </div>
 
         {/* Category */}

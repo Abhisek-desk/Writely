@@ -7,29 +7,33 @@ import { BlogItem } from "./BlogItem";
 const BlogList = () => {
   const [menu, setMenu] = useState("All");
   const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
         const response = await axios.get("/api/blog");
 
-        if (response.data.blogs) {
+        if (response.data.success && Array.isArray(response.data.blogs)) {
           setBlogs(response.data.blogs);
         }
       } catch (error) {
         console.error("Error fetching blogs:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchBlogs();
   }, []);
 
-  const allBlogs = blogs;
-
   const filteredBlogs =
     menu === "All"
-      ? allBlogs
-      : allBlogs.filter((item) => item.category === menu);
+      ? blogs
+      : blogs.filter(
+          (item) =>
+            item.category?.toLowerCase() === menu.toLowerCase()
+        );
 
   return (
     <>
@@ -48,18 +52,25 @@ const BlogList = () => {
       </div>
 
       <div className="flex flex-wrap justify-center gap-6 my-10">
-        {filteredBlogs.map((item, index) => (
-          <BlogItem
-            key={item._id || item.id || index}
-            id={item._id || item.id}
-            title={item.title}
-            description={item.description}
-            image={item.image}
-            category={item.category}
-            author={item.author}
-            authorImg={item.authorImg || "/author_img.png"}
-          />
-        ))}
+        {loading ? (
+          <p>Loading blogs...</p>
+        ) : filteredBlogs.length > 0 ? (
+          filteredBlogs.map((item, index) => (
+            <BlogItem
+              key={item._id || item.id || index}
+              id={item._id || item.id}
+              title={item.title}
+              description={item.description}
+              image={item.image}
+              category={item.category}
+              author={item.author}
+              authorImg={item.authorImg || item.author_img || ""}
+              date={item.date}
+            />
+          ))
+        ) : (
+          <p className="text-gray-500">No blogs found.</p>
+        )}
       </div>
     </>
   );

@@ -16,8 +16,10 @@ export async function POST(request) {
       );
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     const existingEmail = await EmailModel.findOne({
-      email: email.trim().toLowerCase(),
+      email: normalizedEmail,
     });
 
     if (existingEmail) {
@@ -28,7 +30,7 @@ export async function POST(request) {
     }
 
     await EmailModel.create({
-      email: email.trim().toLowerCase(),
+      email: normalizedEmail,
     });
 
     return NextResponse.json({
@@ -61,6 +63,43 @@ export async function GET() {
 
     return NextResponse.json(
       { success: false, msg: "Failed to fetch emails" },
+      { status: 500 }
+    );
+  }
+}
+
+// DELETE: Remove a subscriber
+export async function DELETE(request) {
+  try {
+    await connectDB();
+
+    const id = request.nextUrl.searchParams.get("id");
+
+    if (!id) {
+      return NextResponse.json(
+        { success: false, msg: "Subscriber ID is required" },
+        { status: 400 }
+      );
+    }
+
+    const deletedEmail = await EmailModel.findByIdAndDelete(id);
+
+    if (!deletedEmail) {
+      return NextResponse.json(
+        { success: false, msg: "Subscriber not found" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      msg: "Subscriber deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete Subscriber Error:", error);
+
+    return NextResponse.json(
+      { success: false, msg: "Failed to delete subscriber" },
       { status: 500 }
     );
   }
