@@ -36,6 +36,8 @@ jobs:
         env:
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          ADMIN_SETUP_SECRET: ${{ secrets.ADMIN_SETUP_SECRET }}
 
       - name: Set up Docker Buildx
         if: github.event_name == 'push'
@@ -56,5 +58,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/abhisek-desk/writely:latest
+            ghcr.io/abhisek-desk/writely:${{ github.sha }}
