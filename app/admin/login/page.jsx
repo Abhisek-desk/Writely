@@ -42,7 +42,6 @@ export default function AdminLogin() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-gray-100 p-8 sm:p-10">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Writely</h1>
-
           <p className="text-gray-500 mt-2">Admin Panel Login</p>
         </div>
 
@@ -51,7 +50,6 @@ export default function AdminLogin() {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Email Address
             </label>
-
             <input
               type="email"
               value={email}
@@ -67,7 +65,6 @@ export default function AdminLogin() {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Password
             </label>
-
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -78,7 +75,6 @@ export default function AdminLogin() {
                 autoComplete="current-password"
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 pr-20 outline-none focus:border-black focus:ring-1 focus:ring-black"
               />
-
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
@@ -105,7 +101,7 @@ export default function AdminLogin() {
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-7">
-          Don't have an admin account?{" "}
+          Don&apos;t have an admin account?{" "}
           <button
             type="button"
             onClick={() => router.push("/admin/register")}

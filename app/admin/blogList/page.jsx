@@ -9,23 +9,34 @@ export default function BlogList() {
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
 
-  const fetchBlogs = async () => {
-    try {
-      const response = await fetch("/api/blog");
-      const result = await response.json();
-
-      if (result.success) {
-        setBlogs(result.blogs);
-      }
-    } catch (error) {
-      console.error("Failed to fetch blogs:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchBlogs();
+    const controller = new AbortController();
+
+    const loadBlogs = async () => {
+      try {
+        const response = await fetch("/api/blog", {
+          signal: controller.signal,
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          setBlogs(result.blogs);
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Failed to fetch blogs:", error);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadBlogs();
+
+    return () => controller.abort();
   }, []);
 
   const handleDelete = async (id) => {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Admin() {
   const [blogs, setBlogs] = useState([]);
@@ -24,9 +25,7 @@ export default function Admin() {
         }
 
         if (emailData.success) {
-          setSubscribers(
-            emailData.emails || emailData.subscribers || []
-          );
+          setSubscribers(emailData.emails || emailData.subscribers || []);
         }
       } catch (error) {
         console.error("Dashboard data error:", error);
@@ -43,13 +42,13 @@ export default function Admin() {
   const categoryStats = categories.map((category) => ({
     name: category,
     count: blogs.filter(
-      (blog) => blog.category?.toLowerCase() === category.toLowerCase()
+      (blog) => blog.category?.toLowerCase() === category.toLowerCase(),
     ).length,
   }));
 
   const totalCategories = categoryStats.reduce(
     (total, item) => total + item.count,
-    0
+    0,
   );
 
   const recentBlogs = [...blogs]
@@ -80,9 +79,7 @@ export default function Admin() {
     },
     {
       title: "Latest Blog",
-      value: blogs.length
-        ? "Published"
-        : "No blogs",
+      value: blogs.length ? "Published" : "No blogs",
       icon: "🚀",
       description: "Your publishing activity",
       color: "bg-green-50",
@@ -91,12 +88,9 @@ export default function Admin() {
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
-
       {/* Welcome Section */}
       <div className="bg-black text-white rounded-2xl p-6 sm:p-10">
-        <p className="text-gray-300 text-sm mb-3">
-          WRITELY ADMINISTRATION
-        </p>
+        <p className="text-gray-300 text-sm mb-3">WRITELY ADMINISTRATION</p>
 
         <h1 className="text-2xl sm:text-4xl font-bold mb-3">
           Welcome to Writely Dashboard 👋
@@ -150,9 +144,7 @@ export default function Admin() {
                 {loading ? "..." : stat.value}
               </h3>
 
-              <p className="text-xs text-gray-400 mt-2">
-                {stat.description}
-              </p>
+              <p className="text-xs text-gray-400 mt-2">{stat.description}</p>
             </div>
           ))}
         </div>
@@ -160,10 +152,8 @@ export default function Admin() {
 
       {/* Main Dashboard Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-
         {/* Recent Blogs */}
         <section className="xl:col-span-2 bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
-
           <div className="flex justify-between items-center mb-6">
             <div>
               <h2 className="text-xl font-bold">Recent Blogs</h2>
@@ -201,9 +191,12 @@ export default function Admin() {
                   className="flex items-center gap-4 border-b border-gray-100 pb-4 last:border-0"
                 >
                   {blog.image ? (
-                    <img
+                    <Image
                       src={blog.image}
                       alt={blog.title}
+                      width={64}
+                      height={64}
+                      unoptimized
                       className="w-16 h-16 rounded-lg object-cover"
                     />
                   ) : (
@@ -243,7 +236,6 @@ export default function Admin() {
 
         {/* Category Analytics */}
         <section className="bg-white border border-gray-200 rounded-xl p-6">
-
           <h2 className="text-xl font-bold">Blog Categories</h2>
 
           <p className="text-sm text-gray-500 mt-1 mb-8">
@@ -260,16 +252,14 @@ export default function Admin() {
             <div className="space-y-7">
               {categoryStats.map((item) => {
                 const percentage = Math.round(
-                  (item.count / totalCategories) * 100
+                  (item.count / totalCategories) * 100,
                 );
 
                 return (
                   <div key={item.name}>
                     <div className="flex justify-between text-sm mb-2">
                       <span className="font-medium">{item.name}</span>
-                      <span className="text-gray-500">
-                        {item.count} blogs
-                      </span>
+                      <span className="text-gray-500">{item.count} blogs</span>
                     </div>
 
                     <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
@@ -302,7 +292,6 @@ export default function Admin() {
         <h2 className="text-xl font-bold mb-5">Quick Actions</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-
           <Link
             href="/admin/addProduct"
             className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg hover:-translate-y-1 transition"
@@ -335,7 +324,6 @@ export default function Admin() {
               View your newsletter subscribers.
             </p>
           </Link>
-
         </div>
       </section>
 
@@ -344,7 +332,6 @@ export default function Admin() {
         <p>© 2026 Writely. All rights reserved.</p>
         <p>Made for writers and readers.</p>
       </div>
-
     </div>
   );
 }
