@@ -11,7 +11,7 @@ export default function Home() {
       <ToastContainer theme="dark"/>
       <Header />
       <BlogList />
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }
