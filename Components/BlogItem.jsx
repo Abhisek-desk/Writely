@@ -12,6 +12,7 @@ export const BlogItem = ({
   author,
   authorImg,
   date,
+  isPriority = false,
 }) => {
   const imageSrc =
     typeof image === "string" && image.trim() !== ""
@@ -19,9 +20,11 @@ export const BlogItem = ({
       : image?.src || assets.blog_icon;
 
   const authorImage =
-    typeof authorImg === "string" && authorImg.trim() !== ""
-      ? authorImg
-      : assets.profile_icon;
+    !authorImg ||
+    authorImg === "/author_img.png" ||
+    authorImg === "author_img.png"
+      ? assets.profile_icon
+      : authorImg;
 
   return (
     <div className="max-w-[330px] sm:max-w-[300px] bg-white border border-black hover:shadow-[-7px_7px_0px_#000000] transition-all duration-300 cursor-pointer">
@@ -31,6 +34,7 @@ export const BlogItem = ({
           alt={title || "Blog image"}
           width={400}
           height={400}
+          loading={isPriority ? "eager" : "lazy"}
           className="border-b border-black w-full h-[200px] object-cover"
         />
       </Link>
@@ -78,7 +82,7 @@ export const BlogItem = ({
             alt="Arrow"
             width={12}
             height={12}
-            className="ml-2"
+            className="ml-2 w-3 h-auto"
           />
         </Link>
       </div>

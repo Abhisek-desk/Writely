@@ -31,8 +31,7 @@ const BlogList = () => {
     menu === "All"
       ? blogs
       : blogs.filter(
-          (item) =>
-            item.category?.toLowerCase() === menu.toLowerCase()
+          (item) => item.category?.toLowerCase() === menu.toLowerCase(),
         );
 
   return (
@@ -51,7 +50,7 @@ const BlogList = () => {
         ))}
       </div>
 
-      <div className="flex flex-wrap justify-center gap-6 my-10">
+      <div id="blog-list" className="flex flex-wrap justify-center gap-6 my-10">
         {loading ? (
           <p>Loading blogs...</p>
         ) : filteredBlogs.length > 0 ? (
@@ -66,6 +65,7 @@ const BlogList = () => {
               author={item.author}
               authorImg={item.authorImg || item.author_img || ""}
               date={item.date}
+              isPriority={index === 0}
             />
           ))
         ) : (

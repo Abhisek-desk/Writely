@@ -1,38 +1,127 @@
 @import "tailwindcss";
 
-.scrollbar-hide::-webkit-scrollbar{
+/* Hide scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
     display: none;
 }
 
-.scrollbar-hide{
+.scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
 
-.blog-content{
+/* Blog content container */
+.blog-content {
     padding: 36px 0;
-}
-.blog-content b {
-    margin-bottom: 10px;
-    font-weight: 500;
-}
-
-.blog-content p{
-    margin-bottom: 10px;
+    color: #374151;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
 }
 
+/* Paragraphs */
+.blog-content p {
+    margin-bottom: 18px;
+    line-height: 1.8;
+}
+
+/* Headings */
 .blog-content h1 {
-    margin-bottom: 10px;
-    font-weight: 600;
-    font-size: 26px;
+    margin: 30px 0 15px;
+    font-weight: 700;
+    font-size: 30px;
+    color: #111827;
 }
+
 .blog-content h2 {
-    margin-bottom: 10px;
-    font-weight: 500;
-    font-size: 22px;
+    margin: 28px 0 14px;
+    font-weight: 700;
+    font-size: 24px;
+    color: #111827;
 }
+
 .blog-content h3 {
-    margin-bottom: 10px;
-    font-weight: 500;
-    font-size: 18px;
+    margin: 22px 0 12px;
+    font-weight: 600;
+    font-size: 19px;
+    color: #1f2937;
+}
+
+/* Bold text */
+.blog-content b,
+.blog-content strong {
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Numbered lists */
+.blog-content ol {
+    list-style-type: decimal;
+    padding-left: 28px;
+    margin: 16px 0 24px;
+}
+
+.blog-content ol li {
+    padding-left: 6px;
+    margin-bottom: 12px;
+}
+
+/* Bullet lists */
+.blog-content ul {
+    list-style-type: disc;
+    padding-left: 28px;
+    margin: 16px 0 24px;
+}
+
+.blog-content ul li {
+    padding-left: 6px;
+    margin-bottom: 12px;
+}
+
+/* Links */
+.blog-content a {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+/* Blockquotes */
+.blog-content blockquote {
+    border-left: 4px solid #111827;
+    padding: 12px 20px;
+    margin: 20px 0;
+    background: #f3f4f6;
+    border-radius: 4px;
+}
+
+/* Images */
+.blog-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* Tables */
+.blog-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.blog-content th,
+.blog-content td {
+    border: 1px solid #d1d5db;
+    padding: 10px;
+    text-align: left;
+}
+
+.blog-content th {
+    background: #f3f4f6;
+    font-weight: 600;
+}
+
+/* Horizontal divider */
+.blog-content hr {
+    margin: 28px 0;
+    border-color: #e5e7eb;
 }

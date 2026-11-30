@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import axios from "axios";
 import Image from "next/image";
 import { assets } from "@/Assets/assets";
 
-export default function BlogDetails() {
+function BlogDetailsContent() {
     const params = useParams();
     const id = params.id;
 
@@ -49,8 +49,14 @@ export default function BlogDetails() {
         );
     }
 
+    const savedAuthorImage = data.authorImg || data.author_img;
+
     const authorImage =
-        data.authorImg || data.author_img || assets.profile_icon;
+        !savedAuthorImage ||
+        savedAuthorImage === "/author_img.png" ||
+        savedAuthorImage === "author_img.png"
+            ? assets.profile_icon
+            : savedAuthorImage;
 
     return (
         <main className="max-w-4xl mx-auto px-5 py-10">
@@ -68,7 +74,6 @@ export default function BlogDetails() {
 
                 {/* Author */}
                 <div className="flex items-center justify-center gap-3 mt-6">
-
                     <Image
                         src={authorImage}
                         alt={data.author || "Author"}
@@ -111,5 +116,19 @@ export default function BlogDetails() {
             />
 
         </main>
+    );
+}
+
+export default function BlogDetails() {
+    return (
+        <Suspense
+            fallback={
+                <div className="text-center py-20">
+                    Loading blog...
+                </div>
+            }
+        >
+            <BlogDetailsContent />
+        </Suspense>
     );
 }
