@@ -116,7 +116,7 @@ export default function AdminRegister() {
             </div>
           </div>
 
-          {/* <div>
+          <div>
             <label className="block text-sm font-medium mb-2">
               Admin Setup Secret
             </label>
@@ -130,7 +130,7 @@ export default function AdminRegister() {
               placeholder="Enter your setup secret"
               className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black"
             />
-          </div> */}
+          </div>
 
           {error && (
             <p className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">
