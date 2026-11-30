@@ -5,7 +5,7 @@ export async function proxy(request) {
   const { pathname } = request.nextUrl;
 
   // Allow the login page without authentication.
-  if (pathname === "/admin/login") {
+  if (pathname === "/admin/login" || pathname === "/admin/register") {
     return NextResponse.next();
   }
 
@@ -19,7 +19,7 @@ export async function proxy(request) {
 
   if (!admin) {
     const response = NextResponse.redirect(
-      new URL("/admin/login", request.url)
+      new URL("/admin/login", request.url),
     );
 
     response.cookies.delete("admin_token");

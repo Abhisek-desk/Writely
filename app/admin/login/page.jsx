@@ -30,7 +30,7 @@ export default function AdminLogin() {
       }
     } catch (err) {
       setError(
-        err.response?.data?.message || "Unable to log in. Please try again."
+        err.response?.data?.message || "Unable to log in. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -40,19 +40,13 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-gray-100 p-8 sm:p-10">
-
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">
-            Writely
-          </h1>
+          <h1 className="text-3xl font-bold text-gray-900">Writely</h1>
 
-          <p className="text-gray-500 mt-2">
-            Admin Panel Login
-          </p>
+          <p className="text-gray-500 mt-2">Admin Panel Login</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-5">
-
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Email Address
@@ -108,13 +102,18 @@ export default function AdminLogin() {
           >
             {loading ? "Logging in..." : "Login to Dashboard"}
           </button>
-
         </form>
 
-        <p className="text-center text-xs text-gray-400 mt-8">
-          Writely Admin Portal
+        <p className="text-center text-sm text-gray-500 mt-7">
+          Don't have an admin account?{" "}
+          <button
+            type="button"
+            onClick={() => router.push("/admin/register")}
+            className="text-black font-semibold hover:underline"
+          >
+            Register
+          </button>
         </p>
-
       </div>
     </div>
   );

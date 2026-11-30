@@ -3,6 +3,7 @@
 import { assets } from "@/Assets/assets";
 import axios from "axios";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 
@@ -46,19 +47,28 @@ export const Header = () => {
           className="w-[130px] sm:w-auto"
         />
 
-        <button
-          onClick={handleGetStarted}
-          className="flex items-center gap-2 font-medium py-2 px-3 sm:px-6 border border-solid border-black shadow-[-7px_7px_0px_#000000] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200"
-        >
-          Get Started
-          <Image
-            src={assets.arrow}
-            alt="Arrow"
-            width={20}
-            height={20}
-            style={{ width: "20px", height: "auto" }}
-          />
-        </button>
+        <div className="flex items-center gap-3 sm:gap-5">
+          <Link
+            href="/admin/login"
+            className="font-medium text-sm sm:text-base hover:underline transition-all"
+          >
+            Admin Login
+          </Link>
+
+          <button
+            onClick={handleGetStarted}
+            className="flex items-center gap-2 font-medium py-2 px-3 sm:px-6 border border-solid border-black shadow-[-7px_7px_0px_#000000] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200"
+          >
+            Get Started
+            <Image
+              src={assets.arrow}
+              alt="Arrow"
+              width={20}
+              height={20}
+              style={{ width: "20px", height: "auto" }}
+            />
+          </button>
+        </div>
       </div>
 
       <div className="text-center my-8">

@@ -20,7 +20,6 @@ export default function AddProduct() {
 
   const [generating, setGenerating] = useState(false);
 
-  // Clean up preview URL
   useEffect(() => {
     return () => {
       if (data.preview) {
@@ -29,7 +28,6 @@ export default function AddProduct() {
     };
   }, [data.preview]);
 
-  // Handle input changes
   const handleChange = (e) => {
     const { name, value, files } = e.target;
 
@@ -49,7 +47,6 @@ export default function AddProduct() {
     }
   };
 
-  // Generate description using Groq AI
   const generateDescription = async () => {
     try {
       if (!data.title.trim()) {
@@ -77,16 +74,17 @@ export default function AddProduct() {
     } catch (error) {
       console.error("Groq Description Error:", error);
       toast.error(
-        error.response?.data?.msg || "Failed to generate description",
+        error.response?.data?.msg || "Failed to generate description"
       );
     } finally {
       setGenerating(false);
     }
   };
 
-  // Submit blog
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (data.loading) return;
 
     if (!data.image) {
       toast.error("Please upload a thumbnail image");
@@ -112,28 +110,31 @@ export default function AddProduct() {
 
       const result = await response.json();
 
-      if (result.success) {
-        toast.success("Blog added successfully!");
-
-        setData({
-          title: "",
-          description: "",
-          category: "Technology",
-          author: "",
-          authorImg: "",
-          image: null,
-          preview: "",
-          loading: false,
-        });
-
-        e.target.reset();
-      } else {
-        toast.error(result.msg || "Something went wrong");
-        setData((prev) => ({ ...prev, loading: false }));
+      if (!response.ok || !result.success) {
+        throw new Error(result.msg || "Failed to publish blog");
       }
+
+      toast.success("Blog posted successfully!", {
+        position: "top-right",
+        autoClose: 3000,
+      });
+
+      setData({
+        title: "",
+        description: "",
+        category: "Technology",
+        author: "",
+        authorImg: "",
+        image: null,
+        preview: "",
+        loading: false,
+      });
+
+      e.target.reset();
     } catch (error) {
       console.error("Add Blog Error:", error);
-      toast.error("Failed to add blog");
+
+      toast.error(error.message || "Failed to publish blog");
       setData((prev) => ({ ...prev, loading: false }));
     }
   };
@@ -142,10 +143,11 @@ export default function AddProduct() {
     <div className="flex-1 p-4 sm:p-8 lg:p-12">
       <h1 className="text-2xl font-bold mb-2">Add New Blog</h1>
 
-      <p className="text-gray-500 mb-8">Create and publish a new blog post.</p>
+      <p className="text-gray-500 mb-8">
+        Create and publish a new blog post.
+      </p>
 
       <form onSubmit={handleSubmit} className="max-w-3xl flex flex-col gap-5">
-        {/* Upload Thumbnail */}
         <div>
           <p className="font-medium mb-3">Upload Thumbnail</p>
 
@@ -174,7 +176,6 @@ export default function AddProduct() {
           />
         </div>
 
-        {/* Blog Title */}
         <div>
           <label className="block font-medium mb-2">Blog Title</label>
 
@@ -211,12 +212,11 @@ export default function AddProduct() {
               disabled={generating}
               className="absolute bottom-4 right-4 bg-black text-white px-4 py-2 rounded-md text-sm hover:bg-gray-800 disabled:opacity-50"
             >
-              {generating ? "Generating..." : "✨ Generate with AI"}
+              {generating ? "Generating..." : "Generate with AI"}
             </button>
           </div>
         </div>
 
-        {/* Category */}
         <div>
           <label className="block font-medium mb-2">Category</label>
 
@@ -234,7 +234,6 @@ export default function AddProduct() {
           </select>
         </div>
 
-        {/* Author Name */}
         <div>
           <label className="block font-medium mb-2">Author Name</label>
 
@@ -249,13 +248,12 @@ export default function AddProduct() {
           />
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           disabled={data.loading}
           className="bg-black text-white py-3 px-6 font-medium hover:bg-gray-800 disabled:bg-gray-400 transition-all"
         >
-          {data.loading ? "Adding Blog..." : "Add Blog"}
+          {data.loading ? "Publishing..." : "Add Blog"}
         </button>
       </form>
     </div>
