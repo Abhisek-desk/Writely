@@ -10,7 +10,7 @@ export const Sidebar = () => {
       {/* Logo */}
       <div className="h-[60px] py-4 border-b border-gray-300 flex justify-center">
         <Image
-          src={assets.logo}
+          src={assets.Logo1}
           alt="Logo"
           width={120}
           className="w-10 sm:w-12 lg:w-28"
