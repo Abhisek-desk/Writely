@@ -31,7 +31,7 @@ export const assets = {
     googleplus_icon,
     twitter_icon,
     profile_icon,
-    Logo1,
+    Logo,
     arrow,
     logo_light,
     blog_icon,
