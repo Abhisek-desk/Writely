@@ -1,21 +1,55 @@
 import { assets } from "@/Assets/assets";
 import Image from "next/image";
-import React from "react";
 import Link from "next/link";
+import React from "react";
 
 const fallbackImages = {
-  technology:
+  technology: [
     "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=85",
-  startup:
+    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=85",
+  ],
+  startup: [
     "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=85",
-  lifestyle:
+    "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=85",
+  ],
+  lifestyle: [
     "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=800&q=85",
-  default:
+    "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800&q=85",
+  ],
+  default: [
     "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=85",
+    "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?w=800&q=85",
+  ],
 };
 
 const authorFallback =
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80";
+
+const getFallbackImage = (category, id, title) => {
+  const categoryKey = category?.toLowerCase()?.trim();
+  const images = fallbackImages[categoryKey] || fallbackImages.default;
+
+  const seed = String(id || title || "writely");
+  const index = [...seed].reduce(
+    (total, character) => total + character.charCodeAt(0),
+    0
+  ) % images.length;
+
+  return images[index];
+};
+
+const isPlaceholderImage = (src) => {
+  if (!src) return true;
+
+  const value = typeof src === "string" ? src.toLowerCase() : "";
+
+  return (
+    !value ||
+    value.includes("blog_icon") ||
+    value.includes("placeholder") ||
+    value.includes("upload_area")
+  );
+};
 
 export const BlogItem = ({
   title,
@@ -28,25 +62,29 @@ export const BlogItem = ({
   date,
   isPriority = false,
 }) => {
-  const categoryKey = category?.toLowerCase();
+  const originalImage =
+    typeof image === "string"
+      ? image.trim()
+      : image?.src || "";
 
-  const imageSrc =
-    typeof image === "string" && image.trim() !== ""
-      ? image
-      : image?.src ||
-        fallbackImages[categoryKey] ||
-        fallbackImages.default;
+  const imageSrc = isPlaceholderImage(originalImage)
+    ? getFallbackImage(category, id, title)
+    : originalImage;
 
   const authorImage =
-    !authorImg ||
-    authorImg === "/author_img.png" ||
-    authorImg === "author_img.png"
-      ? authorFallback
-      : authorImg;
+    typeof authorImg === "string"
+      ? authorImg.trim()
+      : authorImg?.src || "";
+
+  const finalAuthorImage = isPlaceholderImage(authorImage)
+    ? authorFallback
+    : authorImage;
+
+  const blogLink = `/blogs/${id}`;
 
   return (
     <div className="max-w-[330px] sm:max-w-[300px] bg-white border border-black hover:shadow-[-7px_7px_0px_#000000] transition-all duration-300 cursor-pointer">
-      <Link href={`/blogs/${id}`}>
+      <Link href={blogLink}>
         <Image
           src={imageSrc}
           alt={title || "Blog image"}
@@ -59,7 +97,7 @@ export const BlogItem = ({
       </Link>
 
       <p className="ml-5 mt-5 px-2 py-1 inline-block bg-black text-sm text-white">
-        {category}
+        {category || "General"}
       </p>
 
       <div className="p-5">
@@ -76,7 +114,7 @@ export const BlogItem = ({
 
         <div className="flex items-center gap-2 mb-4">
           <Image
-            src={authorImage}
+            src={finalAuthorImage}
             alt={author || "Author"}
             width={30}
             height={30}
@@ -85,15 +123,17 @@ export const BlogItem = ({
           />
 
           <div>
-            <p className="text-sm font-medium">{author}</p>
+            <p className="text-sm font-medium">{author || "Writely Author"}</p>
             <p className="text-xs text-gray-500">
-              {date ? new Date(date).toLocaleDateString() : ""}
+              {date && !Number.isNaN(new Date(date).getTime())
+                ? new Date(date).toLocaleDateString()
+                : ""}
             </p>
           </div>
         </div>
 
         <Link
-          href={`/blogs/${id}`}
+          href={blogLink}
           className="inline-flex items-center py-2 font-semibold text-center"
         >
           Read More
