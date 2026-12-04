@@ -54,7 +54,7 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact / About */}
+          {/* About */}
           <div>
             <h3 className="text-gray-900 font-semibold mb-4">
               About Writely
@@ -70,7 +70,7 @@ export const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-200 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-sm text-gray-500 text-center">
-            © {new Date().getFullYear()} Writely. All rights reserved.
+            © 2026 Writely. All rights reserved.
           </p>
 
           <Link
