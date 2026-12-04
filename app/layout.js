@@ -40,14 +40,25 @@ export const metadata = {
   creator: "Writely",
   publisher: "Writely",
 
+  // Google Search Console Verification
   verification: {
     google: "EiukysMHlQPJqVAQOyRyqemzmRtFEJBQbQQwPcedyyM",
+  },
+
+  // Browser Tab Favicon
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+    ],
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 
   alternates: {
     canonical: "/",
   },
 
+  // Facebook and other social sharing previews
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -56,15 +67,26 @@ export const metadata = {
     title: "Writely | Stories, Ideas & Inspiration",
     description:
       "Explore fresh perspectives, inspiring stories, and insightful articles on Writely.",
+    images: [
+      {
+        url: "/icon.png",
+        width: 512,
+        height: 512,
+        alt: "Writely Logo",
+      },
+    ],
   },
 
+  // Twitter / X sharing previews
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Writely | Stories, Ideas & Inspiration",
     description:
       "Discover inspiring stories, insightful articles, and fresh ideas on Writely.",
+    images: ["/icon.png"],
   },
 
+  // Search engine indexing
   robots: {
     index: true,
     follow: true,
