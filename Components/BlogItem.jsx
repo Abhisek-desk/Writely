@@ -3,6 +3,20 @@ import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 
+const fallbackImages = {
+  technology:
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=85",
+  startup:
+    "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=85",
+  lifestyle:
+    "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=800&q=85",
+  default:
+    "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=85",
+};
+
+const authorFallback =
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80";
+
 export const BlogItem = ({
   title,
   description,
@@ -14,16 +28,20 @@ export const BlogItem = ({
   date,
   isPriority = false,
 }) => {
+  const categoryKey = category?.toLowerCase();
+
   const imageSrc =
     typeof image === "string" && image.trim() !== ""
       ? image
-      : image?.src || assets.blog_icon;
+      : image?.src ||
+        fallbackImages[categoryKey] ||
+        fallbackImages.default;
 
   const authorImage =
     !authorImg ||
     authorImg === "/author_img.png" ||
     authorImg === "author_img.png"
-      ? assets.profile_icon
+      ? authorFallback
       : authorImg;
 
   return (
@@ -34,7 +52,8 @@ export const BlogItem = ({
           alt={title || "Blog image"}
           width={400}
           height={400}
-          loading={isPriority ? "eager" : "lazy"}
+          priority={isPriority}
+          unoptimized
           className="border-b border-black w-full h-[200px] object-cover"
         />
       </Link>
@@ -61,7 +80,8 @@ export const BlogItem = ({
             alt={author || "Author"}
             width={30}
             height={30}
-            className="rounded-full"
+            unoptimized
+            className="rounded-full w-[30px] h-[30px] object-cover"
           />
 
           <div>
