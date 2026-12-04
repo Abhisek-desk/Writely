@@ -40,12 +40,16 @@ export const Header = () => {
   return (
     <div className="py-5 px-5 md:px-12 lg:px-28">
       <div className="flex justify-between items-center">
-        <Image
-          src={assets.Logo}
-          width={180}
-          alt="Logo"
-          className="w-[130px] sm:w-auto"
-        />
+        <Link href="/" aria-label="Writely Home">
+          <Image
+            src={assets.Logo}
+            width={180}
+            height={60}
+            alt="Writely Logo"
+            priority
+            className="w-[130px] sm:w-auto h-auto"
+          />
+        </Link>
 
         <div className="flex items-center gap-3 sm:gap-5">
           <Link

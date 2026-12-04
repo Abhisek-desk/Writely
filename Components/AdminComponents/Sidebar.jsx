@@ -9,12 +9,16 @@ export const Sidebar = () => {
 
       {/* Logo */}
       <div className="h-[60px] py-4 border-b border-gray-300 flex justify-center">
-        <Image
-          src={assets.Logo}
-          alt="Logo"
-          width={120}
-          className="w-10 sm:w-12 lg:w-28"
-        />
+        <Link href="/" aria-label="Writely Home">
+          <Image
+            src={assets.Logo}
+            alt="Writely Logo"
+            width={120}
+            height={40}
+            priority
+            className="w-10 sm:w-12 lg:w-28 h-auto"
+          />
+        </Link>
       </div>
 
       {/* Sidebar Menu */}
@@ -25,7 +29,7 @@ export const Sidebar = () => {
           title="Add Product"
           className="flex items-center justify-center lg:justify-start gap-3 font-medium py-3 px-2 lg:px-4 border border-black shadow-[-4px_4px_0px_#000000] hover:bg-black hover:text-white transition-all"
         >
-          <Image src={assets.add_icon} alt="" width={28}/>
+          <Image src={assets.add_icon} alt="" width={28} height={28} />
           <p className="hidden lg:block">Add Product</p>
         </Link>
 
@@ -34,7 +38,7 @@ export const Sidebar = () => {
           title="Blog List"
           className="flex items-center justify-center lg:justify-start gap-3 font-medium py-3 px-2 lg:px-4 border border-black shadow-[-4px_4px_0px_#000000] hover:bg-black hover:text-white transition-all"
         >
-          <Image src={assets.blog_icon} alt="" width={28}/>
+          <Image src={assets.blog_icon} alt="" width={28} height={28} />
           <p className="hidden lg:block">Blog List</p>
         </Link>
 
@@ -43,7 +47,7 @@ export const Sidebar = () => {
           title="Subscriptions"
           className="flex items-center justify-center lg:justify-start gap-3 font-medium py-3 px-2 lg:px-4 border border-black shadow-[-4px_4px_0px_#000000] hover:bg-black hover:text-white transition-all"
         >
-          <Image src={assets.email_icon} alt="" width={28}/>
+          <Image src={assets.email_icon} alt="" width={28} height={28} />
           <p className="hidden lg:block">Subscriptions</p>
         </Link>
 
