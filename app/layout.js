@@ -36,14 +36,17 @@ export const metadata = {
     "latest blogs",
   ],
 
-  authors: [
-    {
-      name: "Writely",
-    },
-  ],
-
+  authors: [{ name: "Writely" }],
   creator: "Writely",
   publisher: "Writely",
+
+  verification: {
+    google: "EiukysMHlQPJqVAQOyRyqemzmRtFEJBQbQQwPcedyyM",
+  },
+
+  alternates: {
+    canonical: "/",
+  },
 
   openGraph: {
     type: "website",
