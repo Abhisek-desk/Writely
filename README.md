@@ -39,6 +39,10 @@ Administrators can log in to a protected dashboard, create and manage blog posts
 
 The application is built with a modern full-stack architecture using Next.js and MongoDB.
 
+Live Website:
+
+https://writely-7854.vercel.app
+
 ## Features
 
 ### Public Website
@@ -605,10 +609,6 @@ Built with Next.js, React, MongoDB, Groq AI, and Vercel.
 GitHub Repository:
 
 https://github.com/Abhisek-desk/Writely
-
-Live Website:
-
-https://writely-7854.vercel.app
 
 ---
 
