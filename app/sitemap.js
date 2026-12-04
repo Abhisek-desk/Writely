@@ -1,15 +1,15 @@
+import { connection } from "next/server";
 import { connectDB } from "@/lib/config/db";
 import BlogModel from "@/lib/models/BlogModel";
 
 const siteUrl = "https://writely-7854.vercel.app";
 
-export const dynamic = "force-dynamic";
-
 export default async function sitemap() {
+  await connection();
+
   const staticPages = [
     {
       url: siteUrl,
-      lastModified: new Date("2026-12-04"),
       changeFrequency: "daily",
       priority: 1.0,
     },
@@ -24,7 +24,7 @@ export default async function sitemap() {
 
     const blogPages = blogs.map((blog) => ({
       url: `${siteUrl}/blogs/${blog._id.toString()}`,
-      lastModified: blog.date ? new Date(blog.date) : new Date(),
+      lastModified: blog.date ? new Date(blog.date) : undefined,
       changeFrequency: "weekly",
       priority: 0.8,
     }));
