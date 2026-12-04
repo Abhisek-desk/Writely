@@ -38,7 +38,7 @@ export const Header = () => {
   };
 
   return (
-    <div className="py-5 px-5 md:px-12 lg:px-28">
+    <header className="px-5 py-5 md:px-12 lg:px-28">
       <div className="flex justify-between items-center">
         <Link href="/" aria-label="Writely Home">
           <Image
@@ -69,17 +69,20 @@ export const Header = () => {
               alt="Arrow"
               width={20}
               height={20}
-              style={{ width: "20px", height: "auto" }}
+              className="w-5 h-auto"
             />
           </button>
         </div>
       </div>
 
       <div className="text-center my-8">
-        <h1 className="text-3xl sm:text-5xl font-medium">Latest Blogs</h1>
+        <h1 className="text-3xl sm:text-5xl font-medium">
+          Stories That Inspire. Ideas That Matter.
+        </h1>
 
         <p className="mt-5 max-w-[740px] mx-auto text-xs sm:text-base leading-relaxed text-gray-600">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit unde
+          Explore ideas, discover new perspectives, and stay inspired with
+          stories about technology, startups, and lifestyle.
         </p>
 
         <form
@@ -104,6 +107,29 @@ export const Header = () => {
           </button>
         </form>
       </div>
-    </div>
+
+      <div className="relative w-full h-[220px] sm:h-[320px] overflow-hidden mt-10">
+        <Image
+          src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1600&q=90"
+          alt="Creative writing and blogging workspace"
+          fill
+          priority
+          unoptimized
+          className="object-cover"
+          sizes="100vw"
+        />
+
+        <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
+          <div className="text-center text-white px-5">
+            <h2 className="text-2xl sm:text-4xl font-semibold">
+              Welcome to Writely
+            </h2>
+            <p className="mt-3 text-sm sm:text-lg">
+              Read. Discover. Create.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 };
