@@ -39,6 +39,7 @@ export const Header = () => {
 
   return (
     <header className="px-5 py-5 md:px-12 lg:px-28">
+      {/* Navigation */}
       <div className="flex justify-between items-center">
         <Link href="/" aria-label="Writely Home">
           <Image
@@ -66,7 +67,7 @@ export const Header = () => {
             Get Started
             <Image
               src={assets.arrow}
-              alt="Arrow"
+              alt=""
               width={20}
               height={20}
               className="w-5 h-auto"
@@ -75,39 +76,57 @@ export const Header = () => {
         </div>
       </div>
 
-      <div className="text-center my-8">
-        <h1 className="text-3xl sm:text-5xl font-medium">
-          Stories That Inspire. Ideas That Matter.
+      {/* Main Hero Introduction */}
+      <section className="text-center pt-14 pb-4 sm:pt-20 sm:pb-8">
+        <div className="inline-flex items-center gap-2 border border-gray-300 rounded-full px-4 py-1.5 mb-6">
+          <span className="w-2 h-2 rounded-full bg-black"></span>
+          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-gray-600">
+            A space for curious minds
+          </span>
+        </div>
+
+        <h1 className="max-w-4xl mx-auto text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-gray-900">
+          Stories that spark ideas.
+          <span className="block text-gray-500 mt-1">
+            Perspectives that move you.
+          </span>
         </h1>
 
-        <p className="mt-5 max-w-[740px] mx-auto text-xs sm:text-base leading-relaxed text-gray-600">
-          Explore ideas, discover new perspectives, and stay inspired with
-          stories about technology, startups, and lifestyle.
+        <p className="mt-6 max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed text-gray-600 px-2">
+          Explore thoughtful reads on technology, startups, creativity, and
+          everyday life — written to inform, inspire, and keep you curious.
         </p>
 
+        {/* Newsletter Subscription */}
         <form
           id="subscribe-form"
           onSubmit={onSubmitHandler}
-          className="flex justify-between max-w-[500px] mx-auto mt-8 border border-black shadow-[-7px_7px_0px_#000000]"
+          className="flex flex-col sm:flex-row max-w-[510px] mx-auto mt-9 border border-black shadow-[-6px_6px_0px_#000000] bg-white"
         >
           <input
             onChange={(e) => setEmail(e.target.value)}
             value={email}
             type="email"
             required
-            placeholder="Enter your email"
-            className="pl-4 outline-none flex-1 min-w-0"
+            placeholder="Enter your email address"
+            aria-label="Email address"
+            className="px-4 py-3.5 outline-none flex-1 min-w-0 text-sm sm:text-base"
           />
 
           <button
             type="submit"
-            className="border-l border-black bg-black text-white py-2 px-4 hover:bg-white hover:text-black transition-all duration-200 active:bg-gray-600 active:text-white"
+            className="border-t sm:border-t-0 sm:border-l border-black bg-black text-white py-3.5 px-7 font-medium text-sm sm:text-base hover:bg-white hover:text-black transition-all duration-200"
           >
             Subscribe
           </button>
         </form>
-      </div>
 
+        <p className="mt-4 text-xs text-gray-400">
+          Fresh ideas and inspiring stories, delivered to your inbox.
+        </p>
+      </section>
+
+      {/* Hero Banner */}
       <div className="relative w-full h-[220px] sm:h-[320px] overflow-hidden mt-10">
         <Image
           src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1600&q=90"
@@ -119,12 +138,15 @@ export const Header = () => {
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
+        <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
           <div className="text-center text-white px-5">
-            <h2 className="text-2xl sm:text-4xl font-semibold">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight">
               Welcome to Writely
             </h2>
-            <p className="mt-3 text-sm sm:text-lg">
+
+            <div className="w-16 h-[2px] bg-white mx-auto mt-4"></div>
+
+            <p className="mt-4 text-sm sm:text-lg tracking-wide">
               Read. Discover. Create.
             </p>
           </div>
