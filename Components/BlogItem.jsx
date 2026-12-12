@@ -2,6 +2,7 @@ import { assets } from "@/Assets/assets";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import DOMPurify from "isomorphic-dompurify";
 
 const fallbackImages = {
   technology: [
@@ -82,6 +83,8 @@ export const BlogItem = ({
 
   const blogLink = `/blogs/${id}`;
 
+  const safeDescription = DOMPurify.sanitize(description || "");
+
   return (
     <div className="max-w-[330px] sm:max-w-[300px] bg-white border border-black hover:shadow-[-7px_7px_0px_#000000] transition-all duration-300 cursor-pointer">
       <Link href={blogLink}>
@@ -108,7 +111,7 @@ export const BlogItem = ({
         <div
           className="mb-3 text-sm tracking-tight text-gray-700 line-clamp-3"
           dangerouslySetInnerHTML={{
-            __html: description || "",
+            __html: safeDescription,
           }}
         />
 
