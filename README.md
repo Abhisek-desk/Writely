@@ -547,8 +547,16 @@ GitHub Repository:
 
 https://github.com/Abhisek-desk/Writely
 
+LinkedIn:
+
+www.linkedin.com/in/abhisek-mishraaa
+
 ---
 
 **Thank you for visiting Writely!**
 
 Explore ideas. Share stories. Inspire others.
+
+<p align="center">
+  <b>Built with ❤️ to make development smarter.</b>
+</p>
