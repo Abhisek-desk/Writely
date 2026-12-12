@@ -5,7 +5,9 @@ import "./globals.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "block",
+  preload: true,
 });
 
 const siteUrl = "https://writely-7854.vercel.app";
@@ -40,16 +42,12 @@ export const metadata = {
   creator: "Writely",
   publisher: "Writely",
 
-  // Google Search Console Verification
   verification: {
     google: "EiukysMHlQPJqVAQOyRyqemzmRtFEJBQbQQwPcedyyM",
   },
 
-  // Browser Tab Favicon
   icons: {
-    icon: [
-      { url: "/icon.png", type: "image/png" },
-    ],
+    icon: [{ url: "/icon.png", type: "image/png" }],
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
@@ -58,7 +56,6 @@ export const metadata = {
     canonical: "/",
   },
 
-  // Facebook and other social sharing previews
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -77,7 +74,6 @@ export const metadata = {
     ],
   },
 
-  // Twitter / X sharing previews
   twitter: {
     card: "summary",
     title: "Writely | Stories, Ideas & Inspiration",
@@ -86,7 +82,6 @@ export const metadata = {
     images: ["/icon.png"],
   },
 
-  // Search engine indexing
   robots: {
     index: true,
     follow: true,

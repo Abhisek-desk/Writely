@@ -24,7 +24,7 @@ export const Header = () => {
       }
     } catch (error) {
       toast.error(
-        error.response?.data?.msg || "Failed to subscribe. Please try again."
+        error.response?.data?.msg || "Failed to subscribe. Please try again.",
       );
       console.error("Subscription error:", error);
     }
@@ -78,7 +78,6 @@ export const Header = () => {
 
       {/* Hero Introduction */}
       <section className="w-full flex flex-col items-center text-center pt-14 pb-4 sm:pt-20 sm:pb-8">
-
         <div className="inline-flex items-center justify-center gap-2 border border-gray-300 rounded-full px-5 py-2 mb-7">
           <span className="w-2.5 h-2.5 rounded-full bg-black"></span>
           <span className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-gray-600">
@@ -86,7 +85,7 @@ export const Header = () => {
           </span>
         </div>
 
-        <h1 className="w-full max-w-6xl mx-auto text-center text-[42px] sm:text-[56px] lg:text-[72px] font-bold tracking-[-0.045em] leading-[1.12] text-gray-900">
+        <h1 className="w-full max-w-6xl mx-auto text-center text-[42px] sm:text-[56px] lg:text-[72px] font-black tracking-[-0.045em] leading-[1.12] text-gray-900">
           Stories that spark ideas.
           <span className="block text-gray-500">
             Perspectives that move you.
